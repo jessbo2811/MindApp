@@ -19,7 +19,11 @@ function formatTime(number) {
 
         const data = await response.json();
         const now = new Date();
+        const temperature = data.current.temp_c + '°C'
+        const weather = data.current.condition.text
         const formattedTime = `${formatTime(now.getHours())}:${formatTime(now.getMinutes())}`;
+        const jsonWeather = {temperature: temperature, weather: weather, date: now.toDateString(), time: formattedTime};
+        globalThis.weather = jsonWeather;
 
         document.getElementById("location").innerHTML = `
             <h2>${data.location.name}</h2>
@@ -39,19 +43,34 @@ function formatTime(number) {
         document.getElementById("weather").textContent =
             "Failed to load weather data";
     }
-
-    const expression = ["", "😄", "😌", "🙂", "😴", "😢", "😟", "😡"];
-    const emotions = ["", "Happy", "Calm", "Okay", "Tired", "Sad", "Anxious", "Angry"];
-
-    const slider = document.getElementById("slider");
-    const emoji = document.getElementById("mood-expression");
-    const mood = document.getElementById("mood-display");
-
-    slider.addEventListener("input", () => {
-        mood.textContent = emotions[slider.value];
-    });
-
-    slider.addEventListener("input", () => {
-        emoji.textContent = expression[slider.value];
-    });
 }
+
+function convertToJson() {
+    let form = document.getElementById("mood-form");
+    let formData = {};
+    for (let i = 0; i < form.elements.length; i++) {
+        let element = form.elements[i];
+        if (element.type !== "submit") {
+            formData[element.name] = element.value;
+        }
+    }
+    fullForm = Object.assign({}, formData, globalThis.weather);
+    let jsonData = JSON.stringify(fullForm);
+    localStorage.setItem('mood-list', jsonData);
+    console.log(localStorage);
+}
+
+const expression = ["", "😄", "😌", "🙂", "😴", "😢", "😟", "😡"];
+const emotions = ["", "Happy", "Calm", "Okay", "Tired", "Sad", "Anxious", "Angry"];
+
+const slider = document.getElementById("slider");
+const emoji = document.getElementById("mood-expression");
+const mood = document.getElementById("mood-display");
+
+slider.addEventListener("input", () => {
+    mood.textContent = emotions[slider.value];
+});
+
+slider.addEventListener("input", () => {
+    emoji.textContent = expression[slider.value];
+});

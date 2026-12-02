@@ -24,15 +24,16 @@
             <div class="bento-container">
                 <div class="bento-item mood-tracker">
                     <h2 class="mood-question">How are you feeling today?</h2>
-                    <div class="mood-slider">
-                        <div id="mood-expression">😐</div>
-                        <input type="range" min="1" max="7" value="4" class="mood-slider" id="slider">
-                        <div id="mood-display">What's your mood?</div>
-                    </div>
-                    <form>
-                        <textarea name="comments">Any comments?</textarea>
+                    <form id="mood-form">
+                        <div class="mood-slider">
+                            <div id="mood-expression">😐</div>
+                            <input type="range" min="1" max="7" value="4" class="mood-slider" id="slider" name="mood">
+                            <div id="mood-display">What's your mood?</div>
+                        </div>
+                        <textarea name="comments" placeholder="Any comments?"></textarea>
+                        <br>
+                        <button type="button" onclick="convertToJson()">Submit</button>
                     </form>
-                    <button type="submit">Submit</button>
                 </div>
                 <div class="bento-item weather-dash weather-container">
                     <div class="weather-item">
