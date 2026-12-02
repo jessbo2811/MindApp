@@ -10,6 +10,21 @@
     box-sizing: border-box;
 }
 
+body {
+    --c1: #a798fa;
+    --c2: #6767c7;
+    --c3: #72d5d6;
+
+    background: linear-gradient(
+        90deg,
+        var(--c1) 0%,
+        var(--c2) 37%,
+        var(--c3) 100%
+    );
+
+    transition: 1s;
+}
+
 .app-window {
     width: 100%;
     max-width: 80%;
