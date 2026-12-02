@@ -66,26 +66,26 @@ const emotions = ["", "Angry", "Anxious", "Sad", "Okay", "Calm", "Happy", "Excit
 const slider = document.getElementById("slider");
 const emoji = document.getElementById("mood-expression");
 const mood = document.getElementById("mood-display");
-const colour = moodColours[value];
 
 const gradients = {
     1: ["#ff7b7b", "#ff4d4d", "#c92a2a"],
-    2: ["#d8b4fe", "#a855f7", "#7e22ce"], 
-    3: ["#818cf8", "#4f46e5", "#312e81"], 
-    4: ["#a798fa", "#6767c7", "#72d5d6"], 
-    5: ["#86efac", "#34d399", "#2dd4bf"], 
-    6: ["#fde047", "#facc15", "#f59e0b"], 
-    7: ["#f9a8d4", "#fb7185", "#fb923c"] 
+    2: ["#d8b4fe", "#a855f7", "#7e22ce"],
+    3: ["#818cf8", "#4f46e5", "#312e81"],
+    4: ["#a798fa", "#6767c7", "#72d5d6"],
+    5: ["#86efac", "#34d399", "#2dd4bf"],
+    6: ["#fde047", "#facc15", "#f59e0b"],
+    7: ["#f9a8d4", "#fb7185", "#fb923c"]
 };
 
 slider.addEventListener("input", () => {
     const value = slider.value;
 
-    mood.textContent = emotions[slider.value];
-    emoji.textContent = expression[slider.value];
+    mood.textContent = emotions[value];
+    emoji.textContent = expression[value];
 
-    document.body.style.setProperty("--c1", gradients[slider.value][0]);
-    document.body.style.setProperty("--c2", gradients[slider.value][1]);
-    document.body.style.setProperty("--c3", gradients[slider.value][2]);
+    const [c1, c2, c3] = gradients[value];
+    document.body.style.setProperty("--c1", c1);
+    document.body.style.setProperty("--c2", c2);
+    document.body.style.setProperty("--c3", c3);
 });
 
