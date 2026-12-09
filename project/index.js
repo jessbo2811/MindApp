@@ -1,6 +1,4 @@
-const API_KEY = "7bddc59f2ca9436ea55142237261011&q";
-
-let sessionKey = null;
+const API_KEY = "7bddc59f2ca9436ea55142237261011";
 
 window.addEventListener("load", () => {
     navigator.geolocation.getCurrentPosition(getWeather);
@@ -60,20 +58,13 @@ function convertToJson() {
 
     let fullForm = Object.assign({}, formData, globalThis.weather);
 
-    const encryptedMood = CryptoJS.AES.encrypt(JSON.stringify(fullForm)).toString();
-
     let moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
 
-    // moodList.push(fullForm);
-
-    moodList.push(encryptedMood);
+    moodList.push(fullForm);
 
     localStorage.setItem('mood-list', JSON.stringify(moodList));
     console.log(localStorage);
 
-    secre
-
-    const encrypted = CryptoJS.AES.encrypt(JSON.stringify(fullForm), "secretKey").toString();
 }
 
 const expression = ["", "😡", "😟", "😢", "🙂", "😌", "😄", "🤩"];

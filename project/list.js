@@ -1,6 +1,6 @@
 const moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
 
-moodList.forEach(entry => {
+moodList.slice().reverse()(entry => {
 
     const bentoMood = document.createElement("div");
     bentoMood.className = "bento-mood";
