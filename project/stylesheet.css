@@ -62,6 +62,23 @@ div {
     padding-right: 5%;
 }
 
+.bento-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5%;
+    padding-top: 32px;
+    padding-left: 15%;
+    padding-right: 15%;
+}
+
+.bento-mood {
+    grid-column: span 1;
+    grid-row: span 1;
+    background-color: #fff;
+    border-radius: 24px;
+    padding: 5%;
+}
+
 .bento-item {
     background-color: #fff;
     border-radius: 24px;

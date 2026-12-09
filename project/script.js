@@ -48,17 +48,50 @@ function formatTime(number) {
 function convertToJson() {
     let form = document.getElementById("mood-form");
     let formData = {};
+
     for (let i = 0; i < form.elements.length; i++) {
         let element = form.elements[i];
         if (element.type !== "submit") {
             formData[element.name] = element.value;
         }
     }
-    fullForm = Object.assign({}, formData, globalThis.weather);
-    let jsonData = JSON.stringify(fullForm);
-    localStorage.setItem('mood-list', jsonData);
+
+    let fullForm = Object.assign({}, formData, globalThis.weather);
+
+    let moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
+
+    moodList.push(fullForm);
+
+    localStorage.setItem('mood-list', JSON.stringify(moodList));
     console.log(localStorage);
 }
+
+const moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
+
+moodList.forEach(entry => {
+
+    const bentoMood = document.createElement("div");
+    bentoMood.className = "bento-mood";
+
+    const timeShow = document.createElement("p");
+    timeShow.innerText = `Time: ${entry.time}, ${entry.date}`;
+
+    const moodShow = document.createElement("p");
+    moodShow.innerText = `Mood: ${entry.mood}`;
+
+    const commentShow = document.createElement("p");
+    commentShow.innerText = `Comment: ${entry.comments}`;
+
+    const weatherShow = document.createElement("p");
+    weatherShow.innerText = `Weather: ${entry.temperature}, ${entry.weather}`;
+
+    bentoMood.appendChild(timeShow);
+    bentoMood.appendChild(moodShow);
+    bentoMood.appendChild(commentShow);
+    bentoMood.appendChild(weatherShow);
+
+    document.querySelector(".bento-list").appendChild(bentoMood);
+});
 
 const expression = ["", "😡", "😟", "😢", "🙂", "😌", "😄", "🤩"];
 const emotions = ["", "Angry", "Anxious", "Sad", "Okay", "Calm", "Happy", "Excited"];
@@ -88,4 +121,5 @@ slider.addEventListener("input", () => {
     document.body.style.setProperty("--c2", c2);
     document.body.style.setProperty("--c3", c3);
 });
+
 
