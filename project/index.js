@@ -50,11 +50,12 @@ function convertToJson() {
     let formData = {};
 
     for (let i = 0; i < form.elements.length; i++) {
-        let element = form.elements[i];
-        if (element.type !== "submit") {
-            formData[element.name] = element.value;
-        }
+    let element = form.elements[i];
+
+    if (element.name) {
+        formData[element.name] = element.value;
     }
+}
 
     let fullForm = Object.assign({}, formData, globalThis.weather);
 

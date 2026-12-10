@@ -1,6 +1,6 @@
 const moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
 
-moodList.slice().reverse()(entry => {
+moodList.slice().reverse().forEach(entry => {
 
     const bentoMood = document.createElement("div");
     bentoMood.className = "bento-mood";
@@ -11,15 +11,18 @@ moodList.slice().reverse()(entry => {
     const moodShow = document.createElement("p");
     moodShow.innerText = `Mood: ${entry.mood}`;
 
-    const commentShow = document.createElement("p");
-    commentShow.innerText = `Comment: ${entry.comments}`;
+    bentoMood.appendChild(timeShow);
+    bentoMood.appendChild(moodShow);
+
+    if (entry.comments) {
+        const commentShow = document.createElement("p");
+        commentShow.innerText = `Comment: ${entry.comments}`;
+        bentoMood.appendChild(commentShow);
+    }
 
     const weatherShow = document.createElement("p");
     weatherShow.innerText = `Weather: ${entry.temperature}, ${entry.weather}`;
 
-    bentoMood.appendChild(timeShow);
-    bentoMood.appendChild(moodShow);
-    bentoMood.appendChild(commentShow);
     bentoMood.appendChild(weatherShow);
 
     document.querySelector(".bento-list").appendChild(bentoMood);
