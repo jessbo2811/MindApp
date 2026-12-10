@@ -226,13 +226,30 @@ button:active {
   transform: translateY(0);
 }
 
-.enter-pin {
+.enter-pin, .set-pin {
     display: block;
     margin-left: 30%;
     margin-right: 30%;
     padding: 5%;
     background-color: #fff;
     border-radius: 24px;
+}
+
+.pin-entry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5%;
+    padding-top: 32px;
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.pin-number {
+    grid-column: span 1;
+    grid-row: span 1;
+    background-color: #fff;
+    border-radius: 24px;
+    padding: 5%;
 }
 
 textarea {
