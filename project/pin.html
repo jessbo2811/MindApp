@@ -23,10 +23,29 @@
             </div>
             <div class="enter-pin">
                 Please enter pin
-            </div>       
+            </div>
+
+            <div class="pin-entry">
+                <div class="pin-number">
+                    <input type="text" inputmode="numeric" maxlength="1" id="pin1">
+                </div>
+                <div class="pin-number">
+                    <input type="text" inputmode="numeric" maxlength="1" id="pin2">
+                </div>
+                <div class="pin-number">
+                    <input type="text" inputmode="numeric" maxlength="1" id="pin3">
+                </div>
+                <div class="pin-number">
+                    <input type="text" inputmode="numeric" maxlength="1" id="pin4">
+                </div>
+            </div>
+
+            <div class="submit-pin">
+                <button id="submit-pin" onclick="checkPin()">Unlock</button>
+            </div>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script src="pin.js"></script>
 </body>
 
 </html>

@@ -1,3 +1,7 @@
+/* =========================
+   PAGE LAYOUT
+   ========================= */
+
 .gradient-bg {
     min-height: 100vh;
     width: 100%;
@@ -19,10 +23,6 @@ body {
     background-attachment: fixed;
 }
 
-@property --c1 { syntax: '<color>'; inherits: false; initial-value: #a798fa; }
-@property --c2 { syntax: '<color>'; inherits: false; initial-value: #6767c7; }
-@property --c3 { syntax: '<color>'; inherits: false; initial-value: #72d5d6; }
-
 body {
     transition: --c1 1s, --c2 1s, --c3 1s;
 }
@@ -36,6 +36,7 @@ body {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13);
     min-height: calc(100vh - 64px);
     text-align: center;
+    padding-bottom: 5%;
 }
 
 .app-heading {
@@ -49,9 +50,34 @@ div {
     font-family: "Google Sans", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
-    font-variation-settings:
-        "GRAD" 0;
+    font-variation-settings: "GRAD" 0;
 }
+
+/* =========================
+   ANIMATED BACKGROUND
+   ========================= */
+
+@property --c1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #a798fa;
+}
+
+@property --c2 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #6767c7;
+}
+
+@property --c3 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #72d5d6;
+}
+
+/* =========================
+   BENTO DASHBOARD
+   ========================= */
 
 .bento-container {
     display: grid;
@@ -95,47 +121,77 @@ div {
     grid-row: span 2;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 600px) {
-    .bento-container {
-        grid-template-columns: 1fr;
-        padding: 10px;
-    }
+/* =========================
+   PIN SCREEN
+   ========================= */
 
-    .bento-item {
-        grid-column: span 1 !important;
-        grid-row: span 1 !important;
-    }
-
-    .app-window {
-        max-width: 100%;
-    }
-
-    .app-heading {
-        justify-content: center;
-        padding-left: 0;
-        padding-right: 5%;
-    }
-
-    body {
-        font-size: 16px;
-    }
+.enter-pin,
+.set-pin {
+    display: block;
+    margin-left: 30%;
+    margin-right: 30%;
+    padding: 5%;
+    background-color: #fff;
+    border-radius: 24px;
 }
 
-/* Tablet Responsiveness */
-@media (max-width: 1000px) and (min-width: 600px) { 
-    .gradient-bg {
-        padding: 12px;
-    }
-    .app-window {
-        max-width: 90%;
-    }
-    .weather-container {
-        display: block !important;
-    }
-    #weather-icon img {
-    width: auto;
+.pin-entry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5%;
+    padding-top: 32px;
+    padding-left: 10%;
+    padding-right: 10%;
 }
+
+.pin-number {
+    grid-column: span 1;
+    grid-row: span 1;
+    background-color: #fff;
+    border-radius: 24px;
+    padding: 0;
+}
+
+.pin-number input {
+    width: 100%;
+    height: 80px;
+    box-sizing: border-box;
+    border: 1px solid lightgray;
+    border-radius: 24px;
+    text-align: center;
+    font-size: 2rem;
+}
+
+#pin-input {
+    outline: none;
+    border: lightgray;
+    max-width: none;
+}
+
+#submit-pin {
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    margin-top: 3%;
+    outline: none;
+    border: lightgray;
+    background-color: #fff;
+    height: 5%;
+    border-radius: 24px;
+}
+
+#submit-pin:hover {
+    background-color: lightgray;
+    cursor: pointer;
+}
+
+/* =========================
+   MOOD TRACKER
+   ========================= */
+
+.mood-question {
+    text-align: center;
 }
 
 .mood-slider {
@@ -188,16 +244,15 @@ div {
     padding-bottom: 24px;
 }
 
-.mood-question {
-    text-align: center;
-}
+/* =========================
+   WEATHER
+   ========================= */
 
 .weather-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     place-items: center;
 }
-
 
 #weather {
     line-gap-override: 80%;
@@ -207,54 +262,86 @@ div {
     width: 80px;
 }
 
+/* =========================
+   FORM ELEMENTS
+   ========================= */
+
+textarea {
+    width: 80%;
+    height: 10%;
+    padding-bottom: 24px;
+    font-size: 12pt;
+}
+
 button {
-  padding: 0.875rem 1.5rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  background: white;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.2s;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
 }
 
 button:active {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
-.enter-pin, .set-pin {
-    display: block;
-    margin-left: 30%;
-    margin-right: 30%;
-    padding: 5%;
-    background-color: #fff;
-    border-radius: 24px;
+/* =========================
+   MOBILE RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .bento-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .bento-item {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+    }
+
+    .app-window {
+        max-width: 100%;
+    }
+
+    .app-heading {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 5%;
+    }
+
+    body {
+        font-size: 16px;
+    }
 }
 
-.pin-entry {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5%;
-    padding-top: 32px;
-    padding-left: 5%;
-    padding-right: 5%;
-}
+/* =========================
+   TABLET RESPONSIVENESS
+   ========================= */
 
-.pin-number {
-    grid-column: span 1;
-    grid-row: span 1;
-    background-color: #fff;
-    border-radius: 24px;
-    padding: 5%;
-}
+@media (max-width: 1000px) and (min-width: 600px) {
 
-textarea {
-width: 80%;
-height: 10%;
-padding-bottom: 24px;
-font-size: 12pt;
+    .gradient-bg {
+        padding: 12px;
+    }
+
+    .app-window {
+        max-width: 90%;
+    }
+
+    .weather-container {
+        display: block !important;
+    }
+
+    #weather-icon img {
+        width: auto;
+    }
 }

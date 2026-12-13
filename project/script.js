@@ -122,4 +122,4 @@ slider.addEventListener("input", () => {
     document.body.style.setProperty("--c3", c3);
 });
 
-
+ 
