@@ -3,10 +3,10 @@ let cryptoKey = null;
 // Create AES key from user's PIN
 async function generateKeyFromPin() {
 
-    const pin = localStorage.getItem("userPin");
+    const pin = sessionStorage.getItem("sessionPin");
 
-    if (!pin) {
-        throw new Error("No PIN found");
+    if (!pin || !/^\d{4}$/.test(pin)) {
+        throw new Error("No valid PIN found. Please log in.");
     }
 
     const encoder = new TextEncoder();

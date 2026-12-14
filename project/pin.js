@@ -11,19 +11,11 @@ async function savePin() {
         return;
     }
 
-    const encoder = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const hashedPin = await hashPin(pin, salt);
 
-    const hashBuffer = await crypto.subtle.digest(
-        "SHA-256",
-        encoder.encode(pin)
-    );
-
-    const hashHex = Array
-        .from(new Uint8Array(hashBuffer))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-
-    localStorage.setItem("userPin", hashHex);
+    localStorage.setItem("pinSalt", JSON.stringify(Array.from(salt)));
+    localStorage.setItem("pinHash", JSON.stringify(hashedPin));
 
     window.location.href = "pin.html";
 }
@@ -36,38 +28,64 @@ async function checkPin() {
         document.getElementById("pin3").value +
         document.getElementById("pin4").value;
 
-    const encoder = new TextEncoder();
+    if (!/^\d{4}$/.test(pin)) {
+        alert("Please enter a valid 4-digit PIN.");
+        return;
+    }
 
-    const hashBuffer = await crypto.subtle.digest(
-        "SHA-256",
-        encoder.encode(pin)
+    const storedSalt = JSON.parse(localStorage.getItem("pinSalt"));
+    const storedHash = JSON.parse(localStorage.getItem("pinHash"));
+
+    if (!storedSalt || !storedHash) {
+        alert("Please create a PIN first.");
+        return;
+    }
+
+    const enteredHash = await hashPin(
+        pin,
+        new Uint8Array(storedSalt)
     );
 
-    const hashHex = Array
-        .from(new Uint8Array(hashBuffer))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
+    const isCorrect =
+        enteredHash.length === storedHash.length &&
+        enteredHash.every((byte, index) => byte === storedHash[index]);
 
-    const savedPin =
-        localStorage.getItem("userPin");
+if (isCorrect) {
 
-    if (
-        hashHex === savedPin &&
-        /^\d{4}$/.test(pin)
-    ) {
+    sessionStorage.setItem("authenticated", "true");
 
-        sessionStorage.setItem(
-            "authenticated",
-            "true"
-        );
+    sessionStorage.setItem("sessionPin", pin);
 
-        window.location.href =
-            "index.html";
+    window.location.href = "index.html";
 
     } else {
 
-        alert(
-            "Incorrect PIN. Please try again."
-        );
+        alert("Incorrect PIN. Please try again.");
+
     }
+}
+
+async function hashPin(pin, salt) {
+    const encoder = new TextEncoder();
+
+    const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(pin),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    const hash = await crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: salt,
+            iterations: 600000,
+            hash: "SHA-256"
+        },
+        keyMaterial,
+        256
+    );
+
+    return Array.from(new Uint8Array(hash));
 }
