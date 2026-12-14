@@ -1,4 +1,5 @@
-function savePin() {
+async function savePin() {
+
     const pin =
         document.getElementById("pin1").value +
         document.getElementById("pin2").value +
@@ -10,35 +11,63 @@ function savePin() {
         return;
     }
 
-    localStorage.setItem("userPin", pin);
+    const encoder = new TextEncoder();
+
+    const hashBuffer = await crypto.subtle.digest(
+        "SHA-256",
+        encoder.encode(pin)
+    );
+
+    const hashHex = Array
+        .from(new Uint8Array(hashBuffer))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+    localStorage.setItem("userPin", hashHex);
+
     window.location.href = "pin.html";
 }
 
-function checkPin() {
+async function checkPin() {
+
     const pin =
         document.getElementById("pin1").value +
         document.getElementById("pin2").value +
         document.getElementById("pin3").value +
         document.getElementById("pin4").value;
 
-    const savedPin = localStorage.getItem("userPin");
+    const encoder = new TextEncoder();
 
-    if (pin === savedPin && /^\d{4}$/.test(pin)) {
-        sessionStorage.setItem("authenticated", "true");
-        window.location.href = "index.html";
+    const hashBuffer = await crypto.subtle.digest(
+        "SHA-256",
+        encoder.encode(pin)
+    );
+
+    const hashHex = Array
+        .from(new Uint8Array(hashBuffer))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+    const savedPin =
+        localStorage.getItem("userPin");
+
+    if (
+        hashHex === savedPin &&
+        /^\d{4}$/.test(pin)
+    ) {
+
+        sessionStorage.setItem(
+            "authenticated",
+            "true"
+        );
+
+        window.location.href =
+            "index.html";
+
     } else {
-        alert("Incorrect PIN. Please try again.");
-    }
-}
 
-if (window.location.pathname.endsWith("setup.html")) {
-    if (localStorage.getItem("userPin")) {
-        window.location.replace("pin.html");
-    }
-}
-
-if (window.location.pathname.endsWith("pin.html")) {
-    if (!localStorage.getItem("userPin")) {
-        window.location.replace("setup.html");
+        alert(
+            "Incorrect PIN. Please try again."
+        );
     }
 }

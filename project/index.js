@@ -45,29 +45,6 @@ function formatTime(number) {
     }
 }
 
-function convertToJson() {
-    let form = document.getElementById("mood-form");
-    let formData = {};
-
-    for (let i = 0; i < form.elements.length; i++) {
-    let element = form.elements[i];
-
-    if (element.name) {
-        formData[element.name] = element.value;
-    }
-}
-
-    let fullForm = Object.assign({}, formData, globalThis.weather);
-
-    let moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
-
-    moodList.push(fullForm);
-
-    localStorage.setItem('mood-list', JSON.stringify(moodList));
-    console.log(localStorage);
-
-}
-
 const expression = ["", "😡", "😟", "😢", "🙂", "😌", "😄", "🤩"];
 const emotions = ["", "Angry", "Anxious", "Sad", "Okay", "Calm", "Happy", "Excited"];
 

@@ -1,29 +1,75 @@
-const moodList = JSON.parse(localStorage.getItem("mood-list")) || [];
+async function loadMoods() {
 
-moodList.slice().reverse().forEach(entry => {
+    await generateKeyFromPin();
 
-    const bentoMood = document.createElement("div");
-    bentoMood.className = "bento-mood";
+    const storedData =
+        localStorage.getItem("mood-list");
 
-    const timeShow = document.createElement("p");
-    timeShow.innerText = `Time: ${entry.time}, ${entry.date}`;
-
-    const moodShow = document.createElement("p");
-    moodShow.innerText = `Mood: ${entry.mood}`;
-
-    bentoMood.appendChild(timeShow);
-    bentoMood.appendChild(moodShow);
-
-    if (entry.comments) {
-        const commentShow = document.createElement("p");
-        commentShow.innerText = `Comment: ${entry.comments}`;
-        bentoMood.appendChild(commentShow);
+    if (!storedData) {
+        return;
     }
 
-    const weatherShow = document.createElement("p");
-    weatherShow.innerText = `Weather: ${entry.temperature}, ${entry.weather}`;
+    const encryptedObject =
+        JSON.parse(storedData);
 
-    bentoMood.appendChild(weatherShow);
+    const decryptedJson =
+        await decryptMessage(
+            encryptedObject.data,
+            encryptedObject.iv
+        );
 
-    document.querySelector(".bento-list").appendChild(bentoMood);
-});
+    const moodList =
+        JSON.parse(decryptedJson);
+
+    moodList
+        .slice()
+        .reverse()
+        .forEach(entry => {
+
+            const bentoMood =
+                document.createElement("div");
+
+            bentoMood.className =
+                "bento-mood";
+
+            const timeShow =
+                document.createElement("p");
+
+            timeShow.innerText =
+                `Time: ${entry.time}, ${entry.date}`;
+
+            const moodShow =
+                document.createElement("p");
+
+            moodShow.innerText =
+                `Mood: ${entry.mood}`;
+
+            bentoMood.appendChild(timeShow);
+            bentoMood.appendChild(moodShow);
+
+            if (entry.comments) {
+
+                const commentShow =
+                    document.createElement("p");
+
+                commentShow.innerText =
+                    `Comment: ${entry.comments}`;
+
+                bentoMood.appendChild(commentShow);
+            }
+
+            const weatherShow =
+                document.createElement("p");
+
+            weatherShow.innerText =
+                `Weather: ${entry.temperature}, ${entry.weather}`;
+
+            bentoMood.appendChild(weatherShow);
+
+            document
+                .querySelector(".bento-list")
+                .appendChild(bentoMood);
+        });
+}
+
+loadMoods();
