@@ -1,5 +1,5 @@
 const savedPin =
-    localStorage.getItem("userPin");
+    localStorage.getItem("pinHash");
 
 const authenticated =
     sessionStorage.getItem("authenticated");

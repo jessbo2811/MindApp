@@ -22,6 +22,8 @@ async function savePin() {
 
 async function checkPin() {
 
+
+    console.log("checkPin has started");
     const pin =
         document.getElementById("pin1").value +
         document.getElementById("pin2").value +
@@ -52,6 +54,7 @@ async function checkPin() {
 
 if (isCorrect) {
 
+    console.log("PIN verified successfully");
     sessionStorage.setItem("authenticated", "true");
 
     sessionStorage.setItem("sessionPin", pin);

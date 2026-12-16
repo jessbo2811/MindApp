@@ -29,7 +29,6 @@ async function generateKeyFromPin() {
     );
 }
 
-
 // Convert ArrayBuffer to Base64
 function arrayBufferToBase64(buffer) {
 
@@ -43,7 +42,6 @@ function arrayBufferToBase64(buffer) {
 
     return btoa(binary);
 }
-
 
 // Convert Base64 to ArrayBuffer
 function base64ToArrayBuffer(base64) {
