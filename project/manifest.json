@@ -1,11 +1,107 @@
 {
     "name": "Mind App",
-
     "short_name": "Mind",
+
+    "start_url": "https://jmb181.brighton.domains/MindApp/",
+    "display": "standalone",
+    "id": "/MindApp/",
+    "description": "A mood tracking application that allows users to record and review their moods",
+
+    "theme_color": "#72d5d6",
+    "background_color": "#72d5d6",
+
+    "lang": "en-GB",
+    "dir": "ltr",
+    "orientation": "portrait",
 
     "icons": [
         {
-            
+            "src": "icons/brain192.png",
+            "type": "image/png",
+            "sizes": "192x192",
+            "purpose": "any"            
+        },
+
+        {
+            "src": "icons/brain384.png",
+            "type": "image/png",
+            "sizes": "384x384",  
+            "purpose": "any"          
+        },
+        
+        {
+            "src": "icons/brain512.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any"            
+        },
+        
+        {
+            "src": "icons/brain1024.png",
+            "type": "image/png",
+            "sizes": "1024x1024",
+            "purpose": "any"            
+        },
+        
+        {
+            "src": "icons/brain144.png",
+            "type": "image/png",
+            "sizes": "144x144",
+            "purpose": "any"  
+        },
+
+        {
+            "src": "icons/maskableicon512.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "maskable"  
         }
-    ]
+    ],
+
+    "categories": [
+        "health",
+        "lifestyle"
+    ],
+
+    "shortcuts": [
+        {
+            "name": "Log Mood",
+            "url": "/MindApp/index.html",
+            "icons": [
+            {
+                "src": "icons/log96shortcut.png",
+                "sizes": "96x96",
+                "type": "image/png"
+            }
+            ]
+        },
+
+        {
+            "name": "View History",
+            "url": "/MindApp/list.html",
+            "icons": [
+            {
+                "src": "icons/calendar96shortcut.png",
+                "sizes": "96x96",
+                "type": "image/png"
+            }
+            ]
+        }
+    ],
+
+    "screenshots": [
+  {
+    "src": "icons/desktop.png",
+    "sizes": "1280x720",
+    "type": "image/png",
+    "form_factor": "wide"
+  },
+  {
+    "src": "icons/mobile.png",
+    "sizes": "390x844",
+    "type": "image/png",
+    "form_factor": "narrow"
+  }
+]
+
 }
