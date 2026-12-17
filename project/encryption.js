@@ -1,6 +1,6 @@
 let cryptoKey = null;
 
-// Create AES key from user's PIN
+// create AES key from user's PIN
 async function generateKeyFromPin() {
 
     const pin = sessionStorage.getItem("sessionPin");
@@ -29,7 +29,7 @@ async function generateKeyFromPin() {
     );
 }
 
-// Convert ArrayBuffer to Base64
+// convert ArrayBuffer to Base64
 function arrayBufferToBase64(buffer) {
 
     let binary = "";
@@ -43,7 +43,7 @@ function arrayBufferToBase64(buffer) {
     return btoa(binary);
 }
 
-// Convert Base64 to ArrayBuffer
+// convert Base64 to ArrayBuffer
 function base64ToArrayBuffer(base64) {
 
     const binary = atob(base64);
@@ -58,7 +58,7 @@ function base64ToArrayBuffer(base64) {
 }
 
 
-// Encrypt mood data
+// encrypt mood data
 async function encryptMessage(message) {
 
     const encoded =
@@ -86,7 +86,7 @@ async function encryptMessage(message) {
 }
 
 
-// Decrypt mood data
+// decrypt mood data
 async function decryptMessage(data, iv) {
 
     const decrypted =
@@ -105,34 +105,43 @@ async function decryptMessage(data, iv) {
 }
 
 
-// Called by Submit button
+// called by Submit button
 async function convertToJson() {
 
+    // pauses the function until the key is generated
     await generateKeyFromPin();
 
+    // creates a variable called form from the inputs in the mood form
     const form =
         document.getElementById("mood-form");
 
+    // creates an empty object called formData   
     const formData = {};
 
+    // creates a variable called element and goes through every input from the form and assigns it to it
     for (let element of form.elements) {
 
+        // if the element has a name - takes the value and adds it as an object in formData
         if (element.name) {
             formData[element.name] =
                 element.value;
         }
     }
 
+    // take all individual objects in formData and weather and make it into its own object
     const fullForm = {
         ...formData,
         ...globalThis.weather
     };
 
+    // creates an empty list called moodList
     let moodList = [];
 
+    // moves the mood list saved in local storage into a variable
     const storedData =
         localStorage.getItem("mood-list");
 
+    // if there is mood data in localStorage...    
     if (storedData) {
 
         const encryptedObject =
