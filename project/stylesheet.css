@@ -111,6 +111,13 @@ div {
     padding: 5%;
 }
 
+.share-button, .mood-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 7%;
+}
+
 .mood-tracker {
     grid-column: span 3;
     grid-row: span 3;
@@ -140,20 +147,19 @@ div {
     grid-template-columns: repeat(4, 1fr);
     gap: 5%;
     padding-top: 32px;
-    padding-left: 10%;
-    padding-right: 10%;
+    padding-left: 15%;
+    padding-right: 15%;
 }
 
 .pin-number {
     grid-column: span 1;
     grid-row: span 1;
-    background-color: #fff;
     border-radius: 24px;
     padding: 0;
 }
 
 .pin-number input {
-    width: 100%;
+    width: 80%;
     height: 80px;
     box-sizing: border-box;
     border: 1px solid lightgray;
@@ -233,15 +239,15 @@ div {
 #mood-expression {
     text-align: center;
     font-size: 64px;
-    padding-top: 44px;
-    padding-bottom: 64px;
+    padding-top: 5%;
+    padding-bottom: 10%;
 }
 
 #mood-display {
     font-size: 24px;
     text-align: center;
-    padding-top: 12px;
-    padding-bottom: 24px;
+    padding-top: 2%;
+    padding-bottom: 5%;
 }
 
 /* =========================
@@ -290,6 +296,19 @@ button:hover {
 
 button:active {
     transform: translateY(0);
+}
+
+/* =========================
+   UI ELEMENTS
+   ========================= */
+
+#share img {
+    width: 80%;
+}
+
+#share {
+    all: unset;
+    cursor: pointer;
 }
 
 /* =========================

@@ -73,3 +73,26 @@ slider.addEventListener("input", () => {
     document.body.style.setProperty("--c2", c2);
     document.body.style.setProperty("--c3", c3);
 });
+
+const shareBtn = document.getElementById("share");
+
+shareBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    console.log("Share clicked!");
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Mind App",
+                text: "Check out this app!",
+                url: window.location.href
+            });
+        } catch (error) {
+            console.error("Sharing failed:", error);
+        }
+    } else {
+        console.log("Web Share API unavailable");
+        alert("Sharing is not supported on this browser.");
+    }
+});
