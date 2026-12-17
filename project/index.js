@@ -80,19 +80,26 @@ shareBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 
     console.log("Share clicked!");
+    console.log("Share supported:", !!navigator.share);
+    console.log("Secure context:", window.isSecureContext);
+    console.log("User activation:", navigator.userActivation?.isActive);
 
     if (navigator.share) {
+        console.log("Attempting to open share dialog...");
+
         try {
             await navigator.share({
                 title: "Mind App",
                 text: "Check out this app!",
                 url: window.location.href
             });
+
+            console.log("Share completed!");
+
         } catch (error) {
-            console.error("Sharing failed:", error);
+            console.error("Share error:", error.name, error.message);
         }
     } else {
         console.log("Web Share API unavailable");
-        alert("Sharing is not supported on this browser.");
     }
 });
