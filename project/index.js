@@ -90,7 +90,7 @@ shareBtn.addEventListener("click", async (e) => {
         try {
             await navigator.share({
                 title: "Mind App",
-                text: "Check out this app!",
+                text: "My exported mood data",
                 url: window.location.href
             });
 
