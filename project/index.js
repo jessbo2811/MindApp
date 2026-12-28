@@ -74,32 +74,51 @@ slider.addEventListener("input", () => {
     document.body.style.setProperty("--c3", c3);
 });
 
+async function shareJSON() {
+
+    // Retrieve the encrypted mood data
+    const storedData = localStorage.getItem("mood-list");
+
+    if (!storedData) {
+        alert("No mood data available to share.");
+        return;
+    }
+
+    // Convert stored JSON into a file
+    const file = new File(
+        [storedData],
+        "mind-app-data.json",
+        { type: "application/json" }
+    );
+
+    // Check whether file sharing is supported
+    if (navigator.canShare?.({ files: [file] })) {
+
+        try {
+            await navigator.share({
+                files: [file]
+            });
+
+            console.log("Encrypted JSON shared successfully!");
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                console.error("Share error:", error);
+            }
+        }
+
+    } else {
+        alert("Your browser does not support sharing JSON files.");
+    }
+}
+
+
+// Share button
 const shareBtn = document.getElementById("share");
 
 shareBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    console.log("Share clicked!");
-    console.log("Share supported:", !!navigator.share);
-    console.log("Secure context:", window.isSecureContext);
-    console.log("User activation:", navigator.userActivation?.isActive);
-
-    if (navigator.share) {
-        console.log("Attempting to open share dialog...");
-
-        try {
-            await navigator.share({
-                title: "Mind App",
-                text: "My exported mood data",
-                url: window.location.href
-            });
-
-            console.log("Share completed!");
-
-        } catch (error) {
-            console.error("Share error:", error.name, error.message);
-        }
-    } else {
-        console.log("Web Share API unavailable");
-    }
+    await shareJSON();
 });
