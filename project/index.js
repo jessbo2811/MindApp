@@ -85,35 +85,45 @@ async function shareJSON() {
 
     const file = new File(
         [storedData],
-        "mind-app-data.json",
-        { type: "application/json" }
+        "mind-app-data.txt",
+        { type: "text/plain" }
     );
 
-    console.log("Share supported:", !!navigator.share);
-    console.log("File sharing supported:", navigator.canShare?.({ files: [file] }));
+    if (!navigator.share) {
+        alert("Native sharing is not supported.");
+        return;
+    }
 
-    if (navigator.canShare?.({ files: [file] })) {
+    if (!navigator.canShare?.({ files: [file] })) {
+        alert("File sharing is not supported.");
+        return;
+    }
 
-        try {
+try {
+    console.log("Opening share menu...");
 
-            console.log("Opening share menu...");
+    console.log("User activation:", navigator.userActivation.isActive);
 
-            await navigator.share({
-                files: [file],
-                title: "Mind App Data"
-            });
+    console.log("File size:", file.size);
+    console.log("File type:", file.type);
 
-            console.log("Share operation completed!");
+    console.log("Share permission:",
+        document.permissionsPolicy?.allowsFeature("web-share")
+    );
 
-        } catch (error) {
+    await navigator.share({
+        files: [file],
+        title: "Mind App Mood Data"
+    });
 
+
+} catch (error) {
+
+        if (error.name === "AbortError") {
+            console.log("Sharing cancelled.");
+        } else {
             console.error("Share error:", error);
-
         }
-
-    } else {
-
-        alert("Your browser does not support sharing JSON files.");
 
     }
 }
