@@ -76,7 +76,6 @@ slider.addEventListener("input", () => {
 
 async function shareJSON() {
 
-    // Retrieve the encrypted mood data
     const storedData = localStorage.getItem("mood-list");
 
     if (!storedData) {
@@ -84,20 +83,20 @@ async function shareJSON() {
         return;
     }
 
-    // Convert stored JSON into a file
     const file = new File(
         [storedData],
         "mind-app-data.json",
         { type: "application/json" }
     );
 
-    // Check whether file sharing is supported
     if (navigator.canShare?.({ files: [file] })) {
 
         try {
             await navigator.share({
                 files: [file]
             });
+
+            await navigator.share("test");
 
             console.log("Encrypted JSON shared successfully!");
 
@@ -114,7 +113,6 @@ async function shareJSON() {
 }
 
 
-// Share button
 const shareBtn = document.getElementById("share");
 
 shareBtn.addEventListener("click", async (e) => {
