@@ -89,26 +89,32 @@ async function shareJSON() {
         { type: "application/json" }
     );
 
+    console.log("Share supported:", !!navigator.share);
+    console.log("File sharing supported:", navigator.canShare?.({ files: [file] }));
+
     if (navigator.canShare?.({ files: [file] })) {
 
         try {
+
+            console.log("Opening share menu...");
+
             await navigator.share({
-                files: [file]
+                files: [file],
+                title: "Mind App Data"
             });
 
-            await navigator.share("test");
-
-            console.log("Encrypted JSON shared successfully!");
+            console.log("Share operation completed!");
 
         } catch (error) {
 
-            if (error.name !== "AbortError") {
-                console.error("Share error:", error);
-            }
+            console.error("Share error:", error);
+
         }
 
     } else {
+
         alert("Your browser does not support sharing JSON files.");
+
     }
 }
 
