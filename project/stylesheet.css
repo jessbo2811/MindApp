@@ -6,6 +6,8 @@
     min-height: 100vh;
     width: 100%;
     padding: 5%;
+    padding-left: 10%;
+    padding-right: 10%;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -34,9 +36,10 @@ body {
     border-radius: 10px;
     border: 1px solid #d0ccc4;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13);
-    min-height: calc(100vh - 64px);
+    min-height: 90vh;
     text-align: center;
-    padding-bottom: 5%;
+    padding-bottom: 2%;
+    box-sizing: border-box;
 }
 
 .app-heading {
@@ -81,9 +84,9 @@ div {
 
 .bento-container {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5%;
-    padding-top: 32px;
+    padding: 32px 5%;
     padding-left: 5%;
     padding-right: 5%;
 }
@@ -91,18 +94,27 @@ div {
 .bento-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5%;
-    padding-top: 32px;
-    padding-left: 15%;
-    padding-right: 15%;
+    gap: 20px;
+    padding: 32px 15%;
 }
 
 .bento-mood {
-    grid-column: span 1;
-    grid-row: span 1;
-    background-color: #fff;
-    border-radius: 24px;
-    padding: 5%;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+
+    padding: 24px;
+    text-align: left;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.bento-mood:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .bento-item {
@@ -318,17 +330,29 @@ button:active {
 @media (max-width: 600px) {
 
     .bento-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 10px;
+        gap: 12px;
+        height: auto;
     }
 
     .bento-item {
-        grid-column: span 1 !important;
-        grid-row: span 1 !important;
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .bento-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding: 30px;
+        align-items: stretch;
     }
 
     .app-window {
         max-width: 100%;
+        min-height: 90vh;
+        height: auto;
     }
 
     .app-heading {
@@ -339,6 +363,23 @@ button:active {
 
     body {
         font-size: 16px;
+    }
+
+    .share-button, .mood-button {
+        grid-column: span 1;
+    }
+
+    .gradient-bg {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+        .history-content {
+        padding: 10px 14px 25px;
+    }
+
+    .history-content .bento-list {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -353,7 +394,19 @@ button:active {
     }
 
     .app-window {
-        max-width: 90%;
+        max-width: 95%;
+    }
+
+    .history-content {
+        padding-left: none;
+        padding-right: none;
+    }
+
+    .bento-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: stretch;
     }
 
     .weather-container {
@@ -363,4 +416,46 @@ button:active {
     #weather-icon img {
         width: auto;
     }
+}
+
+/* =========================
+   DESKTOP RESPONSIVENESS
+   ========================= */
+
+@media (min-width: 1001px) {
+    .gradient-bg {
+        padding-top: 60px;
+    }
+}
+
+/* =========================
+   MOOD HISTORY PAGE
+   ========================= */
+
+.history-content .bento-mood {
+    background-color: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+}
+
+.mood-date {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.mood-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.mood-comment {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.mood-weather {
+    font-size: 12px;
+    color: #666;
 }

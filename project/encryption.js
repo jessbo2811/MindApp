@@ -104,44 +104,34 @@ async function decryptMessage(data, iv) {
     return new TextDecoder().decode(decrypted);
 }
 
-
-// called by Submit button
 async function convertToJson() {
+    try {
 
-    // pauses the function until the key is generated
     await generateKeyFromPin();
 
-    // creates a variable called form from the inputs in the mood form
     const form =
         document.getElementById("mood-form");
 
-    // creates an empty object called formData   
     const formData = {};
 
-    // creates a variable called element and goes through every input from the form and assigns it to it
     for (let element of form.elements) {
 
-        // if the element has a name - takes the value and adds it as an object in formData
         if (element.name) {
             formData[element.name] =
                 element.value;
         }
     }
 
-    // take all individual objects in formData and weather and make it into its own object
     const fullForm = {
         ...formData,
         ...globalThis.weather
     };
 
-    // creates an empty list called moodList
     let moodList = [];
 
-    // moves the mood list saved in local storage into a variable
     const storedData =
         localStorage.getItem("mood-list");
 
-    // if there is mood data in localStorage...    
     if (storedData) {
 
         const encryptedObject =
@@ -170,4 +160,20 @@ async function convertToJson() {
     );
 
     console.log("Mood saved");
+
+    form.reset();
+
+    document.getElementById("mood-expression").textContent = "😐";
+    document.getElementById("mood-display").textContent = "What's your mood?";
+
+    document.body.style.setProperty("--c1", "#a798fa");
+    document.body.style.setProperty("--c2", "#6767c7");
+    document.body.style.setProperty("--c3", "#72d5d6");
+
+        } catch (error) {
+
+        console.error("Mood submission failed:", error);
+
+        alert("Your mood couldn't be saved. Check the console for details.");
+        }
 }

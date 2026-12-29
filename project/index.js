@@ -5,43 +5,114 @@ window.addEventListener("load", () => {
 });
 
 async function getWeather(position) {
+
     const lat = position.coords.latitude;
     const lon = position.coords.longitude;
 
-function formatTime(number) {
-    return number < 10 ? '0' + number : number;
-}
+    function formatTime(number) {
+        return number < 10 ? '0' + number : number;
+    }
 
     try {
+
         const response = await fetch(
             `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${lat},${lon}`
         );
 
+        if (!response.ok) {
+            throw new Error("Weather API request failed");
+        }
+
         const data = await response.json();
+
         const now = new Date();
-        const temperature = data.current.temp_c + '°C'
-        const weather = data.current.condition.text
-        const formattedTime = `${formatTime(now.getHours())}:${formatTime(now.getMinutes())}`;
-        const jsonWeather = {temperature: temperature, weather: weather, date: now.toDateString(), time: formattedTime};
+
+        const temperature = data.current.temp_c + '°C';
+        const weather = data.current.condition.text;
+
+        const formattedTime =
+            `${formatTime(now.getHours())}:${formatTime(now.getMinutes())}`;
+
+        const jsonWeather = {
+            temperature: temperature,
+            weather: weather,
+            date: now.toDateString(),
+            time: formattedTime
+        };
+
         globalThis.weather = jsonWeather;
 
-        document.getElementById("location").innerHTML = `
-            <h2>${data.location.name}</h2>
-            <p>${data.location.region}, ${data.location.country}</p>
-            <p>${formattedTime}</p>
-            <p>${now.toDateString()}</p>
-        `;
+        const locationContainer =
+            document.getElementById("location");
 
-        document.getElementById("weather").innerHTML = `
-            <img src="https:${data.current.condition.icon}" alt="weather icon">
-            <p>${data.current.temp_c}°C</p>
-            <p>${data.current.condition.text}</p>
-        `;
-    }
-    catch (error) {
+        locationContainer.replaceChildren();
+
+        const locationName =
+            document.createElement("h2");
+
+        locationName.textContent =
+            data.location.name;
+
+        const locationRegion =
+            document.createElement("p");
+
+        locationRegion.textContent =
+            `${data.location.region}, ${data.location.country}`;
+
+        const locationTime =
+            document.createElement("p");
+
+        locationTime.textContent =
+            formattedTime;
+
+        const locationDate =
+            document.createElement("p");
+
+        locationDate.textContent =
+            now.toDateString();
+
+        locationContainer.appendChild(locationName);
+        locationContainer.appendChild(locationRegion);
+        locationContainer.appendChild(locationTime);
+        locationContainer.appendChild(locationDate);
+
+        const weatherContainer =
+            document.getElementById("weather");
+
+        weatherContainer.replaceChildren();
+
+        const weatherIcon =
+            document.createElement("img");
+
+        weatherIcon.src =
+            `https:${data.current.condition.icon}`;
+
+        weatherIcon.alt =
+            "Weather icon";
+
+        const weatherTemperature =
+            document.createElement("p");
+
+        weatherTemperature.textContent =
+            temperature;
+
+        const weatherCondition =
+            document.createElement("p");
+
+        weatherCondition.textContent =
+            weather;
+
+        weatherContainer.appendChild(weatherIcon);
+        weatherContainer.appendChild(weatherTemperature);
+        weatherContainer.appendChild(weatherCondition);
+
+    } catch (error) {
+
         console.error(error);
+
         document.getElementById("weather").textContent =
             "Failed to load weather data";
+
     }
 }
 

@@ -2,37 +2,57 @@
 <html lang="en">
 
 <head>
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mind App</title>
+
+    <title>Mind App | Mood History</title>
+
     <script src="auth.js"></script>
+
     <link rel="manifest" href="./manifest.json">
     <link rel="stylesheet" href="stylesheet.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
+
     <div class="gradient-bg">
-        <div class="app-window">
-            <div class="app-heading">
+
+        <div class="app-window history-window">
+
+            <header class="app-heading">
                 <h1>🧠 Mind App</h1>
-            </div>
-            <div class="bento-list">
-                <div class="bento-mood">
-                    <a href="index.html">Back to home</a>
+            </header>
+
+            <main class="history-content">
+
+                <a href="index.html" class="back-button">
+                    ← Back to home
+                </a>
+
+                <div class="history-title">
+                    <h2>Your Mood History</h2>
+                    <p>A list of your past moods</p>
                 </div>
-            </div>
+
+                <div class="bento-list" id="mood-history">
+                </div>
+
+            </main>
+
         </div>
+
     </div>
+
     <script src="encryption.js"></script>
     <script src="list.js"></script>
-    <script src="auth.js"></script>
-</body>
 
+</body>
 </html>

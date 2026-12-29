@@ -1,75 +1,147 @@
+const moodEmojis = [
+    "",
+    "😡",
+    "😟",
+    "😢",
+    "🙂",
+    "😌",
+    "😄",
+    "🤩"
+];
+
+const moodNames = [
+    "",
+    "Angry",
+    "Anxious",
+    "Sad",
+    "Okay",
+    "Calm",
+    "Happy",
+    "Excited"
+];
+
 async function loadMoods() {
 
-    await generateKeyFromPin();
+    const container =
+        document.getElementById("mood-history");
 
-    const storedData =
-        localStorage.getItem("mood-list");
+    try {
 
-    if (!storedData) {
-        return;
-    }
+        await generateKeyFromPin();
 
-    const encryptedObject =
-        JSON.parse(storedData);
+        const storedData =
+            localStorage.getItem("mood-list");
 
-    const decryptedJson =
-        await decryptMessage(
-            encryptedObject.data,
-            encryptedObject.iv
-        );
+        if (!storedData) {
+            container.textContent =
+                "No moods logged yet.";
+            return;
+        }
 
-    const moodList =
-        JSON.parse(decryptedJson);
+        const encryptedObject =
+            JSON.parse(storedData);
 
-    moodList
-        .slice()
-        .reverse()
-        .forEach(entry => {
+        const decryptedJson =
+            await decryptMessage(
+                encryptedObject.data,
+                encryptedObject.iv
+            );
 
-            const bentoMood =
-                document.createElement("div");
+        const moodList =
+            JSON.parse(decryptedJson);
 
-            bentoMood.className =
-                "bento-mood";
+        container.replaceChildren();
 
-            const timeShow =
-                document.createElement("p");
+        moodList
+            .slice()
+            .reverse()
+            .forEach(entry => {
 
-            timeShow.innerText =
-                `Time: ${entry.time}, ${entry.date}`;
+                const card =
+                    document.createElement("article");
 
-            const moodShow =
-                document.createElement("p");
+                card.className = "bento-mood";
 
-            moodShow.innerText =
-                `Mood: ${entry.mood}`;
-
-            bentoMood.appendChild(timeShow);
-            bentoMood.appendChild(moodShow);
-
-            if (entry.comments) {
-
-                const commentShow =
+                // Date and time
+                const date =
                     document.createElement("p");
 
-                commentShow.innerText =
-                    `Comment: ${entry.comments}`;
+                date.className = "mood-date";
 
-                bentoMood.appendChild(commentShow);
-            }
+                date.textContent =
+                    [entry.date, entry.time]
+                        .filter(Boolean)
+                        .join(" • ");
 
-            const weatherShow =
-                document.createElement("p");
+                // Mood emoji and name
+                const moodNumber =
+                    Number(entry.mood);
 
-            weatherShow.innerText =
-                `Weather: ${entry.temperature}, ${entry.weather}`;
+                const moodEmoji =
+                    moodEmojis[moodNumber] || "😐";
 
-            bentoMood.appendChild(weatherShow);
+                const moodName =
+                    moodNames[moodNumber] || "Unknown";
 
-            document
-                .querySelector(".bento-list")
-                .appendChild(bentoMood);
-        });
+                const moodTitle =
+                    document.createElement("h3");
+
+                moodTitle.className = "mood-title";
+
+                moodTitle.textContent =
+                    `${moodEmoji} ${moodName}`;
+
+                card.appendChild(date);
+                card.appendChild(moodTitle);
+
+                // Comments
+                if (entry.comments) {
+
+                    const comment =
+                        document.createElement("p");
+
+                    comment.className =
+                        "mood-comment";
+
+                    comment.textContent =
+                        entry.comments;
+
+                    card.appendChild(comment);
+                }
+
+                // Weather
+                if (entry.temperature || entry.weather) {
+
+                    const weather =
+                        document.createElement("p");
+
+                    weather.className =
+                        "mood-weather";
+
+                    weather.textContent =
+                        `🌤️ ${[
+                            entry.temperature,
+                            entry.weather
+                        ].filter(Boolean).join(" • ")}`;
+
+                    card.appendChild(weather);
+                }
+
+                container.appendChild(card);
+
+            });
+
+    } catch (error) {
+
+        console.error(
+            "Failed to load mood history:",
+            error
+        );
+
+        container.textContent =
+            "Unable to load your mood history.";
+
+    }
 }
 
 loadMoods();
