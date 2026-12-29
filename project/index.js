@@ -83,51 +83,50 @@ async function shareJSON() {
         return;
     }
 
-    const file = new File(
-        [storedData],
-        "mind-app-data.txt",
-        { type: "text/plain" }
-    );
+    try {
+        // Convert encrypted JSON into an object
+        const encryptedData = JSON.parse(storedData);
 
-    if (!navigator.share) {
-        alert("Native sharing is not supported.");
-        return;
-    }
+        // Convert encrypted object into formatted JSON
+        const jsonString = JSON.stringify(encryptedData, null, 2);
 
-    if (!navigator.canShare?.({ files: [file] })) {
-        alert("File sharing is not supported.");
-        return;
-    }
+        // Create text file containing encrypted JSON
+        const file = new File(
+            [jsonString],
+            "mind-app-data.txt",
+            { type: "text/plain" }
+        );
 
-try {
-    console.log("Opening share menu...");
+        // Check native sharing support
+        if (!navigator.share) {
+            alert("Native sharing is not supported.");
+            return;
+        }
 
-    console.log("User activation:", navigator.userActivation.isActive);
+        // Check file sharing support
+        if (!navigator.canShare?.({ files: [file] })) {
+            alert("File sharing is not supported.");
+            return;
+        }
 
-    console.log("File size:", file.size);
-    console.log("File type:", file.type);
+        // Open native sharing menu
+        await navigator.share({
+            files: [file],
+            title: "Mind App Mood Data"
+        });
 
-    console.log("Share permission:",
-        document.permissionsPolicy?.allowsFeature("web-share")
-    );
+        console.log("Share completed");
 
-    await navigator.share({
-        files: [file],
-        title: "Mind App Mood Data"
-    });
-
-
-} catch (error) {
+    } catch (error) {
 
         if (error.name === "AbortError") {
             console.log("Sharing cancelled.");
         } else {
             console.error("Share error:", error);
+            alert("Unable to share mood data.");
         }
-
     }
 }
-
 
 const shareBtn = document.getElementById("share");
 
