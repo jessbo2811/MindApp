@@ -161,7 +161,7 @@ async function loadMoods() {
         console.error("Failed to load mood history:", error);
 
         container.textContent =
-            "Unable to load your mood history.";
+            "There are no moods to be shown! 😪";
     }
 }
 

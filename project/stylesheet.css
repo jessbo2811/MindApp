@@ -354,6 +354,18 @@ button:active {
     cursor: pointer;
 }
 
+.past-mood-button {
+    text-decoration: none;
+    color: black;
+}
+
+.face {
+    font-size: 3vw;
+}
+
+.mood-link {
+}
+
 /* =========================
    MOOD HISTORY PAGE
    ========================= */
