@@ -13,12 +13,10 @@
     <link rel="stylesheet" href="stylesheet.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
 </head>
 
 <body>
@@ -31,19 +29,22 @@
                 <h1>🧠 Mind App</h1>
             </header>
 
-            <main class="history-content">
+            <main class="history-content" id="main-content">
 
-                <a href="index.html" class="back-button">
-                    ← Back to home
-                </a>
+                <nav aria-label="Page navigation">
+                    <a href="index.html" class="back-button" aria-label="Back to Mind App home">
+                        ← Back to home
+                    </a>
+                </nav>
 
                 <div class="history-title">
-                    <h2>Your Mood History</h2>
+                    <h2 id="history-heading">Your Mood History</h2>
                     <p>A list of your past moods</p>
                 </div>
 
-                <div class="bento-list" id="mood-history">
-                </div>
+                <section class="bento-list" id="mood-history" aria-labelledby="history-heading" aria-live="polite"
+                    aria-relevant="additions text">
+                </section>
 
             </main>
 
@@ -55,4 +56,5 @@
     <script src="list.js"></script>
 
 </body>
+
 </html>
