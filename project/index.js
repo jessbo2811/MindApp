@@ -73,7 +73,7 @@ function displayLocation(location) {
 }
 
 // DISPLAY WEATHER
-function displayWeather(data, offline = false) {
+function displayWeather(data, offline = false, recordedAt = null) {
     const weatherContainer = document.getElementById("weather");
 
     if (!weatherContainer) return;
@@ -102,18 +102,30 @@ function displayWeather(data, offline = false) {
     weatherContainer.appendChild(weatherCondition);
 
     if (offline) {
-        const offlineMessage = document.createElement("p");
+    const offlineMessage = document.createElement("p");
 
-        offlineMessage.textContent =
-            "Last saved weather (offline)";
+    const lastUpdated = recordedAt
+        ? new Date(recordedAt).toLocaleString("en-GB")
+        : "Unknown";
 
-        weatherContainer.appendChild(offlineMessage);
+    offlineMessage.textContent =
+        `Last available weather (updated ${lastUpdated})`;
+
+    weatherContainer.appendChild(offlineMessage);
     }
 
     globalThis.weather = {
         ...globalThis.weather,
-        temperature,
-        weather: condition
+
+        temperature: temperature,
+        weather: condition,
+
+        weatherSource: globalThis.weather?.weatherSource ?? "unavailable",
+
+        weatherRecordedAt: globalThis.weather?.weatherRecordedAt ?? null,
+
+        offline: !navigator.onLine
+
     };
 
     displayLocation(data.location);
@@ -123,23 +135,33 @@ function displayWeather(data, offline = false) {
 // LOAD SAVED WEATHER
 function loadSavedWeather() {
     try {
-        const saved = localStorage.getItem(WEATHER_STORAGE_KEY);
+        const saved = localStorage.getItem(
+            WEATHER_STORAGE_KEY
+        );
 
         if (!saved) {
             document.getElementById("weather").textContent =
                 "Weather unavailable offline";
+
             return;
         }
 
-        const data = JSON.parse(saved);
+        const savedWeather = JSON.parse(saved);
 
-        displayWeather(data, true);
+        displayWeather(
+            savedWeather.data,
+            true,
+            savedWeather.recordedAt
+        );
 
     } catch (error) {
-        console.error("Unable to load saved weather:", error);
+        console.error(
+            "Unable to load saved weather:",
+            error
+        );
 
         document.getElementById("weather").textContent =
-            "Weather unavailable offline";
+            "Weather unavailable";
     }
 }
 
@@ -160,12 +182,21 @@ async function getWeather(position) {
         const data = await response.json();
 
         // Save weather for offline use
+        const savedWeather = {
+            data: data,
+            recordedAt: new Date().toISOString()
+        };
+
         localStorage.setItem(
             WEATHER_STORAGE_KEY,
-            JSON.stringify(data)
+            JSON.stringify(savedWeather)
         );
 
-        displayWeather(data, false);
+        displayWeather(
+            data,
+            false,
+            savedWeather.recordedAt
+        );
 
     } catch (error) {
         console.error("Weather request failed:", error);
