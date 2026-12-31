@@ -1,20 +1,154 @@
 const API_KEY = "7bddc59f2ca9436ea55142237261011";
 
-window.addEventListener("load", () => {
-    navigator.geolocation.getCurrentPosition(getWeather);
-});
+const WEATHER_STORAGE_KEY = "mind-app-last-weather";
 
+let currentLocation = null;
+let currentWeather = null;
+
+// DATE AND TIME
+function updateDateTime() {
+    const now = new Date();
+
+    const formattedTime = now.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    const formattedDate = now.toDateString();
+
+    globalThis.weather = {
+        ...globalThis.weather,
+        date: formattedDate,
+        time: formattedTime
+    };
+
+    const locationContainer = document.getElementById("location");
+
+    if (!locationContainer) return;
+
+    let timeElement = document.getElementById("location-time");
+    let dateElement = document.getElementById("location-date");
+
+    if (!timeElement) {
+        timeElement = document.createElement("p");
+        timeElement.id = "location-time";
+        locationContainer.appendChild(timeElement);
+    }
+
+    if (!dateElement) {
+        dateElement = document.createElement("p");
+        dateElement.id = "location-date";
+        locationContainer.appendChild(dateElement);
+    }
+
+    timeElement.textContent = formattedTime;
+    dateElement.textContent = formattedDate;
+}
+
+// DISPLAY LOCATION
+function displayLocation(location) {
+    const container = document.getElementById("location");
+
+    if (!container) return;
+
+    let nameElement = document.getElementById("location-name");
+    let regionElement = document.getElementById("location-region");
+
+    if (!nameElement) {
+        nameElement = document.createElement("h2");
+        nameElement.id = "location-name";
+        container.prepend(nameElement);
+    }
+
+    if (!regionElement) {
+        regionElement = document.createElement("p");
+        regionElement.id = "location-region";
+        nameElement.after(regionElement);
+    }
+
+    nameElement.textContent = location.name;
+
+    regionElement.textContent =
+        `${location.region}, ${location.country}`;
+}
+
+// DISPLAY WEATHER
+function displayWeather(data, offline = false) {
+    const weatherContainer = document.getElementById("weather");
+
+    if (!weatherContainer) return;
+
+    weatherContainer.replaceChildren();
+
+    const temperature = data.current.temp_c + "°C";
+    const condition = data.current.condition.text;
+
+    const weatherIcon = document.createElement("img");
+
+    weatherIcon.src = data.current.condition.icon.startsWith("//")
+        ? "https:" + data.current.condition.icon
+        : data.current.condition.icon;
+
+    weatherIcon.alt = "Weather icon";
+
+    const weatherTemperature = document.createElement("p");
+    weatherTemperature.textContent = temperature;
+
+    const weatherCondition = document.createElement("p");
+    weatherCondition.textContent = condition;
+
+    weatherContainer.appendChild(weatherIcon);
+    weatherContainer.appendChild(weatherTemperature);
+    weatherContainer.appendChild(weatherCondition);
+
+    if (offline) {
+        const offlineMessage = document.createElement("p");
+
+        offlineMessage.textContent =
+            "Last saved weather (offline)";
+
+        weatherContainer.appendChild(offlineMessage);
+    }
+
+    globalThis.weather = {
+        ...globalThis.weather,
+        temperature,
+        weather: condition
+    };
+
+    displayLocation(data.location);
+    updateDateTime();
+}
+
+// LOAD SAVED WEATHER
+function loadSavedWeather() {
+    try {
+        const saved = localStorage.getItem(WEATHER_STORAGE_KEY);
+
+        if (!saved) {
+            document.getElementById("weather").textContent =
+                "Weather unavailable offline";
+            return;
+        }
+
+        const data = JSON.parse(saved);
+
+        displayWeather(data, true);
+
+    } catch (error) {
+        console.error("Unable to load saved weather:", error);
+
+        document.getElementById("weather").textContent =
+            "Weather unavailable offline";
+    }
+}
+
+// FETCH WEATHER
 async function getWeather(position) {
-
     const lat = position.coords.latitude;
     const lon = position.coords.longitude;
 
-    function formatTime(number) {
-        return number < 10 ? '0' + number : number;
-    }
-
     try {
-
         const response = await fetch(
             `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${lat},${lon}`
         );
@@ -25,96 +159,45 @@ async function getWeather(position) {
 
         const data = await response.json();
 
-        const now = new Date();
+        // Save weather for offline use
+        localStorage.setItem(
+            WEATHER_STORAGE_KEY,
+            JSON.stringify(data)
+        );
 
-        const temperature = data.current.temp_c + '°C';
-        const weather = data.current.condition.text;
-
-        const formattedTime =
-            `${formatTime(now.getHours())}:${formatTime(now.getMinutes())}`;
-
-        const jsonWeather = {
-            temperature: temperature,
-            weather: weather,
-            date: now.toDateString(),
-            time: formattedTime
-        };
-
-        globalThis.weather = jsonWeather;
-
-        const locationContainer =
-            document.getElementById("location");
-
-        locationContainer.replaceChildren();
-
-        const locationName =
-            document.createElement("h2");
-
-        locationName.textContent =
-            data.location.name;
-
-        const locationRegion =
-            document.createElement("p");
-
-        locationRegion.textContent =
-            `${data.location.region}, ${data.location.country}`;
-
-        const locationTime =
-            document.createElement("p");
-
-        locationTime.textContent =
-            formattedTime;
-
-        const locationDate =
-            document.createElement("p");
-
-        locationDate.textContent =
-            now.toDateString();
-
-        locationContainer.appendChild(locationName);
-        locationContainer.appendChild(locationRegion);
-        locationContainer.appendChild(locationTime);
-        locationContainer.appendChild(locationDate);
-
-        const weatherContainer =
-            document.getElementById("weather");
-
-        weatherContainer.replaceChildren();
-
-        const weatherIcon =
-            document.createElement("img");
-
-        weatherIcon.src =
-            `https:${data.current.condition.icon}`;
-
-        weatherIcon.alt =
-            "Weather icon";
-
-        const weatherTemperature =
-            document.createElement("p");
-
-        weatherTemperature.textContent =
-            temperature;
-
-        const weatherCondition =
-            document.createElement("p");
-
-        weatherCondition.textContent =
-            weather;
-
-        weatherContainer.appendChild(weatherIcon);
-        weatherContainer.appendChild(weatherTemperature);
-        weatherContainer.appendChild(weatherCondition);
+        displayWeather(data, false);
 
     } catch (error) {
+        console.error("Weather request failed:", error);
 
-        console.error(error);
-
-        document.getElementById("weather").textContent =
-            "Failed to load weather data";
-
+        loadSavedWeather();
     }
 }
+
+// INITIALISE
+window.addEventListener("load", () => {
+
+    // Date and time work independently of the API
+    updateDateTime();
+
+    // Update the clock every minute
+    setInterval(updateDateTime, 60000);
+
+    // Show previously saved weather immediately
+    loadSavedWeather();
+
+    // Try to retrieve current weather
+    if (navigator.onLine) {
+        navigator.geolocation.getCurrentPosition(
+            getWeather,
+            error => {
+                console.error("Geolocation failed:", error);
+                loadSavedWeather();
+            }
+        );
+    }
+});
+
 
 const expression = ["", "😡", "😟", "😢", "🙂", "😌", "😄", "🤩"];
 const emotions = ["", "Angry", "Anxious", "Sad", "Okay", "Calm", "Happy", "Excited"];

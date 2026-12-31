@@ -1,17 +1,17 @@
-const CACHE_NAME = 'mind-app-v2';
+const CACHE_NAME = 'mind-app-v3';
 
 const FILES_TO_CACHE = [
     './',
     './auth.js',
     './encryption.js',
-    './index.html',
     './index.js',
-    './list.html',
     './list.js',
-    './manifest.json',
-    './pin.html',
     './pin.js',
+    './index.html',
+    './list.html',
+    './pin.html',
     './setup.html',
+    './manifest.json',
     './stylesheet.css',
 
     // Icons
@@ -20,12 +20,12 @@ const FILES_TO_CACHE = [
     './icons/brain384.png',
     './icons/brain512.png',
     './icons/brain1024.png',
-    './icons/desktop.png',
-    './icons/mobile.png',
-    './icons/share.png',
     './icons/calendar96shortcut.png',
-    './icons/maskableicons512.png',
-    './icons/log96shortcut.png'
+    './icons/desktop.png',
+    './icons/log96shortcut.png',
+    './icons/maskableicon512.png',
+    './icons/mobile.png',
+    './icons/share.png'
 ];
 
 // INSTALL
@@ -33,9 +33,16 @@ self.addEventListener('install', event => {
     console.log('Service Worker installing.');
 
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(FILES_TO_CACHE);
-        }).then(() => self.skipWaiting())
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(FILES_TO_CACHE))
+            .then(() => {
+                console.log('All files cached successfully!');
+                return self.skipWaiting();
+            })
+            .catch(error => {
+                console.error('Caching failed:', error);
+                throw error;
+            })
     );
 });
 
@@ -44,16 +51,18 @@ self.addEventListener('activate', event => {
     console.log('Service Worker activating.');
 
     event.waitUntil(
-        caches.keys().then(keys => {
-            return Promise.all(
-                keys
-                    .filter(key =>
-                        key.startsWith('mind-app-') &&
-                        key !== CACHE_NAME
-                    )
-                    .map(key => caches.delete(key))
-            );
-        }).then(() => self.clients.claim())
+        caches.keys()
+            .then(keys => {
+                return Promise.all(
+                    keys
+                        .filter(key =>
+                            key.startsWith('mind-app-') &&
+                            key !== CACHE_NAME
+                        )
+                        .map(key => caches.delete(key))
+                );
+            })
+            .then(() => self.clients.claim())
     );
 });
 
@@ -61,13 +70,41 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
     if (event.request.method !== 'GET') return;
 
-    if (new URL(event.request.url).origin !== self.location.origin) {
+    if (
+        new URL(event.request.url).origin !==
+        self.location.origin
+    ) {
+        return;
+    }
+
+    const url = new URL(event.request.url);
+
+    if (url.hostname === "cdn.weatherapi.com") {
+        event.respondWith(
+            caches.open("mind-app-weather-icons").then(async cache => {
+                const cached = await cache.match(event.request);
+
+                if (cached) {
+                    return cached;
+                }
+
+                const response = await fetch(event.request);
+
+                if (response.ok) {
+                    await cache.put(event.request, response.clone());
+                }
+
+                return response;
+            })
+        );
+
         return;
     }
 
     event.respondWith(
-        caches.match(event.request).then(response => {
-            return response || fetch(event.request);
-        })
+        caches.match(event.request)
+            .then(response => {
+                return response || fetch(event.request);
+            })
     );
 });
