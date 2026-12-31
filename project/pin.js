@@ -92,3 +92,30 @@ async function hashPin(pin, salt) {
 
     return Array.from(new Uint8Array(hash));
 }
+
+const pinInputs = document.querySelectorAll(".pin-entry input");
+
+pinInputs.forEach((input, index) => {
+
+    input.addEventListener("input", () => {
+
+        input.value = input.value.replace(/\D/g, "");
+
+        if (input.value && index < pinInputs.length - 1) {
+            pinInputs[index + 1].focus();
+        }
+
+    });
+
+    input.addEventListener("keydown", (event) => {
+
+        if (event.key === "Backspace" &&
+            input.value === "" &&
+            index > 0) {
+
+            pinInputs[index - 1].focus();
+        }
+
+    });
+
+});
