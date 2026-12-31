@@ -22,32 +22,26 @@ const moodNames = [
 
 async function loadMoods() {
 
-    const container =
-        document.getElementById("mood-history");
+    const container = document.getElementById("mood-history");
 
     try {
         await generateKeyFromPin();
 
-        const storedData =
-            localStorage.getItem("mood-list");
+        const storedData = localStorage.getItem("mood-list");
 
         if (!storedData) {
-            container.textContent =
-                "No moods logged yet.";
+            container.textContent = "No moods logged yet.";
             return;
         }
 
-        const encryptedObject =
-            JSON.parse(storedData);
+        const encryptedObject = JSON.parse(storedData);
 
-        const decryptedJson =
-            await decryptMessage(
-                encryptedObject.data,
-                encryptedObject.iv
-            );
+        const decryptedJson = await decryptMessage(
+            encryptedObject.data,
+            encryptedObject.iv
+        );
 
-        const moodList =
-            JSON.parse(decryptedJson);
+        const moodList = JSON.parse(decryptedJson);
 
         container.replaceChildren();
 
@@ -56,159 +50,115 @@ async function loadMoods() {
             .reverse()
             .forEach(entry => {
 
-                const card =
-                    document.createElement("article");
+                // CREATE CARD
+                const card = document.createElement("article");
 
-                card.className = "bento-mood";
+                const moodNumber = Number(entry.mood);
+
+                card.className = `bento-mood mood-${moodNumber}`;
 
                 // DATE AND TIME
-                const date =
-                    document.createElement("p");
-
+                const date = document.createElement("p");
                 date.className = "mood-date";
 
-                date.textContent =
-                    [entry.date, entry.time]
-                        .filter(Boolean)
-                        .join(" • ");
+                date.textContent = [
+                    entry.date,
+                    entry.time
+                ].filter(Boolean).join(" • ");
+
+                card.appendChild(date);
 
                 // MOOD EMOJI AND NAME
-                const moodNumber =
-                    Number(entry.mood);
-
                 const moodEmoji =
                     moodEmojis[moodNumber] || "😐";
 
                 const moodName =
                     moodNames[moodNumber] || "Unknown";
 
-                const moodTitle =
-                    document.createElement("h3");
-
+                const moodTitle = document.createElement("h3");
                 moodTitle.className = "mood-title";
 
                 moodTitle.textContent =
                     `${moodEmoji} ${moodName}`;
 
-                card.appendChild(date);
                 card.appendChild(moodTitle);
 
                 // COMMENTS
                 if (entry.comments) {
-
-                    const comment =
-                        document.createElement("p");
-
-                    comment.className =
-                        "mood-comment";
-
-                    comment.textContent =
-                        entry.comments;
+                    const comment = document.createElement("p");
+                    comment.className = "mood-comment";
+                    comment.textContent = entry.comments;
 
                     card.appendChild(comment);
                 }
 
-                // WEATHER
+                // WEATHER AND STATUS
+                const weather = document.createElement("p");
+                weather.className = "mood-weather";
+
                 if (entry.temperature || entry.weather) {
 
-                    const weather =
-                        document.createElement("p");
+                    const weatherText = document.createElement("span");
 
-                    weather.className =
-                        "mood-weather";
-
-                    weather.textContent =
+                    weatherText.textContent =
                         `🌤️ ${[
                             entry.temperature,
                             entry.weather
                         ].filter(Boolean).join(" • ")}`;
 
-                    card.appendChild(weather);
+                    weather.appendChild(weatherText);
+
+                } else {
+
+                    const unavailable = document.createElement("span");
+
+                    unavailable.textContent = "🌤️ Unavailable";
+                    unavailable.className = "mood-status";
+
+                    weather.appendChild(unavailable);
                 }
 
-                // RECORDED OFFLINE
+                // OFFLINE INDICATOR
                 if (entry.offline === true) {
 
-                    const offlineLabel =
-                        document.createElement("p");
+                    const offlineLabel = document.createElement("span");
 
-                    offlineLabel.className =
-                        "mood-offline";
+                    offlineLabel.className = "mood-status";
+                    offlineLabel.textContent = " · offline";
 
-                    offlineLabel.textContent =
-                        "📴 Recorded offline";
-
-                    card.appendChild(offlineLabel);
+                    weather.appendChild(offlineLabel);
                 }
 
-                // CACHED WEATHER
+                // CACHED WEATHER INDICATOR
                 if (entry.weatherSource === "cached") {
 
-                    const cachedLabel =
-                        document.createElement("p");
+                    const cachedLabel = document.createElement("span");
 
-                    cachedLabel.className =
-                        "mood-cached-weather";
+                    cachedLabel.className = "mood-status";
+                    cachedLabel.textContent = " · cached";
 
-                    cachedLabel.textContent =
-                        "🌤️ Last available weather";
-
-                    card.appendChild(cachedLabel);
-
-                    // WEATHER LAST UPDATED
+                    // Weather retrieval time on hover
                     if (entry.weatherRecordedAt) {
+                        const updated = new Date(entry.weatherRecordedAt);
 
-                        const updatedDate =
-                            new Date(entry.weatherRecordedAt);
-
-                        if (!isNaN(updatedDate.getTime())) {
-
-                            const updatedLabel =
-                                document.createElement("p");
-
-                            updatedLabel.className =
-                                "mood-weather-updated";
-
-                            updatedLabel.textContent =
-                                "🕒 Weather last updated: " +
-                                updatedDate.toLocaleString("en-GB", {
-                                    day: "numeric",
-                                    month: "short",
-                                    year: "numeric",
-                                    hour: "2-digit",
-                                    minute: "2-digit"
-                                });
-
-                            card.appendChild(updatedLabel);
+                        if (!isNaN(updated.getTime())) {
+                            cachedLabel.title =
+                                "Weather last updated: " +
+                                updated.toLocaleString("en-GB");
                         }
                     }
+
+                    weather.appendChild(cachedLabel);
                 }
 
-                // WEATHER UNAVAILABLE
-                if (entry.weatherSource === "unavailable") {
+                card.appendChild(weather);
 
-                    const unavailableLabel =
-                        document.createElement("p");
-
-                    unavailableLabel.className =
-                        "mood-weather-unavailable";
-
-                    unavailableLabel.textContent =
-                        "🌤️ Weather unavailable";
-
-                    card.appendChild(unavailableLabel);
-                }
-
+                // ADD CARD
                 container.appendChild(card);
-
             });
 
     } catch (error) {
-
-        console.error(
-            "Failed to load mood history:",
-            error
-        );
+        console.error("Failed to load mood history:", error);
 
         container.textContent =
             "Unable to load your mood history.";

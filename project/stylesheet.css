@@ -5,9 +5,7 @@
 .gradient-bg {
     min-height: 100vh;
     width: 100%;
-    padding: 5%;
-    padding-left: 10%;
-    padding-right: 10%;
+    padding: 5% 10%;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -17,26 +15,37 @@
 body {
     margin: 0;
     min-height: 100vh;
+
     --c1: #a798fa;
     --c2: #6767c7;
     --c3: #72d5d6;
 
-    background: linear-gradient(90deg, var(--c1) 0%, var(--c2) 37%, var(--c3) 100%);
-    background-attachment: fixed;
-}
+    background: linear-gradient(
+        90deg,
+        var(--c1) 0%,
+        var(--c2) 37%,
+        var(--c3) 100%
+    );
 
-body {
-    transition: --c1 1s, --c2 1s, --c3 1s;
+    background-attachment: fixed;
+
+    transition:
+        --c1 1s,
+        --c2 1s,
+        --c3 1s;
 }
 
 .app-window {
     width: 100%;
     max-width: 80%;
-    background: #f5f5f5e7;
-    border-radius: 10px;
-    border: 1px solid #d0ccc4;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13);
     min-height: 90vh;
+
+    background: #f5f5f5e7;
+    border: 1px solid #d0ccc4;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13);
+
     text-align: center;
     padding-bottom: 2%;
     box-sizing: border-box;
@@ -86,14 +95,13 @@ div {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5%;
+
     padding: 32px 5%;
-    padding-left: 5%;
-    padding-right: 5%;
 }
 
 .bento-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     padding: 32px 15%;
 }
@@ -106,10 +114,13 @@ div {
     padding: 24px;
     text-align: left;
 
+    min-width: 0;
+
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .bento-mood:hover {
@@ -123,7 +134,8 @@ div {
     padding: 5%;
 }
 
-.share-button, .mood-button {
+.share-button,
+.mood-button {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -150,6 +162,7 @@ div {
     margin-left: 30%;
     margin-right: 30%;
     padding: 5%;
+
     background-color: #fff;
     border-radius: 24px;
 }
@@ -158,9 +171,11 @@ div {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
+
     width: min(90%, 360px);
     margin: 32px auto 0;
     padding: 0;
+
     box-sizing: border-box;
     justify-items: center;
 }
@@ -178,28 +193,30 @@ div {
     display: block;
     width: 100%;
     height: 100%;
+
     box-sizing: border-box;
     padding: 0;
+
     border: 1px solid lightgray;
     border-radius: 15px;
+
     text-align: center;
     font-size: 2rem;
 }
 
 #pin-input {
     outline: none;
-    border: lightgray;
+    border: 1px solid lightgray;
     max-width: none;
 }
 
 #submit-pin {
-    padding-left: 3%;
-    padding-right: 3%;
-    padding-top: 2%;
-    padding-bottom: 2%;
+    padding: 2% 3%;
     margin-top: 3%;
+
     outline: none;
-    border: lightgray;
+    border: 1px solid lightgray;
+
     background-color: #fff;
     height: 5%;
     border-radius: 24px;
@@ -225,12 +242,15 @@ div {
 .slider {
     -webkit-appearance: none;
     appearance: none;
+
     width: 100%;
     height: 15px;
+
     background: #d3d3d3;
     opacity: 0.7;
-    -webkit-transition: .2s;
-    transition: opacity .2s;
+
+    -webkit-transition: opacity 0.2s;
+    transition: opacity 0.2s;
 }
 
 .slider:hover {
@@ -240,23 +260,30 @@ div {
 .slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
+
     width: 25px;
     height: 25px;
+
     border-radius: 50px;
     background: #1980c5;
+
     cursor: pointer;
 }
 
 .slider::-moz-range-thumb {
     width: 25px;
     height: 25px;
+
+    border-radius: 50px;
     background: #1980c5;
+
     cursor: pointer;
 }
 
 #mood-expression {
     text-align: center;
     font-size: 64px;
+
     padding-top: 5%;
     padding-bottom: 10%;
 }
@@ -277,10 +304,6 @@ div {
     place-items: center;
 }
 
-#weather {
-    line-gap-override: 80%;
-}
-
 #weather-icon img {
     width: 80px;
 }
@@ -298,17 +321,20 @@ textarea {
 
 button {
     padding: 0.875rem 1.5rem;
+
     border: 1px solid #ddd;
     border-radius: 4px;
+
     background: white;
     font-size: 16px;
     cursor: pointer;
+
     transition: 0.2s;
 }
 
 button:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 button:active {
@@ -326,6 +352,71 @@ button:active {
 #share {
     all: unset;
     cursor: pointer;
+}
+
+/* =========================
+   MOOD HISTORY PAGE
+   ========================= */
+
+.history-content .bento-mood {
+    background-color: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+}
+
+.mood-date {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.mood-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.mood-comment {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   COMPACT WEATHER DISPLAY
+   ========================= */
+
+.mood-weather {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+
+    margin-top: 10px;
+    margin-bottom: 5px;
+
+    overflow-wrap: break-word;
+}
+
+/* Small grey status labels */
+
+.mood-status {
+    display: inline;
+    font-size: 0.75em;
+    color: #999;
+    font-weight: 400;
+    opacity: 0.85;
+
+    white-space: nowrap;
+}
+
+/* Compatibility with older class names */
+
+.mood-offline,
+.mood-cached-weather,
+.mood-weather-unavailable {
+    display: inline;
+    font-size: 0.75em;
+    color: #999;
+    font-weight: 400;
 }
 
 /* =========================
@@ -376,7 +467,8 @@ button:active {
         font-size: 16px;
     }
 
-    .share-button, .mood-button {
+    .share-button,
+    .mood-button {
         grid-column: span 1;
     }
 
@@ -385,7 +477,7 @@ button:active {
         padding-right: 5%;
     }
 
-        .history-content {
+    .history-content {
         padding: 10px 14px 25px;
     }
 
@@ -398,7 +490,7 @@ button:active {
    TABLET RESPONSIVENESS
    ========================= */
 
-@media (max-width: 1000px) and (min-width: 600px) {
+@media (max-width: 1000px) and (min-width: 601px) {
 
     .gradient-bg {
         padding: 12px;
@@ -409,8 +501,8 @@ button:active {
     }
 
     .history-content {
-        padding-left: none;
-        padding-right: none;
+        padding-left: 0;
+        padding-right: 0;
     }
 
     .bento-list {
@@ -434,39 +526,67 @@ button:active {
    ========================= */
 
 @media (min-width: 1001px) {
+
     .gradient-bg {
         padding-top: 60px;
     }
 }
 
 /* =========================
-   MOOD HISTORY PAGE
+   MOOD COLOUR CODING
    ========================= */
 
 .history-content .bento-mood {
-    background-color: white;
-    border-radius: 15px;
-    padding: 15px;
-    text-align: center;
+    border: 1px solid transparent;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-.mood-date {
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 10px;
+.history-content .bento-mood.mood-1 {
+    background-color: #f9e8e8;
+    border-color: #edcece;
 }
 
-.mood-title {
-    font-size: 18px;
-    margin-bottom: 10px;
+.history-content .bento-mood.mood-2 {
+    background-color: #f2ebfa;
+    border-color: #dfd2ee;
 }
 
-.mood-comment {
-    font-size: 14px;
-    margin-bottom: 10px;
+.history-content .bento-mood.mood-3 {
+    background-color: #eaf0fa;
+    border-color: #d3e0f0;
 }
 
-.mood-weather {
-    font-size: 12px;
+.history-content .bento-mood.mood-4 {
+    background-color: #eeedfa;
+    border-color: #dcdbf0;
+}
+
+.history-content .bento-mood.mood-5 {
+    background-color: #e8f3ed;
+    border-color: #d0e5d9;
+}
+
+.history-content .bento-mood.mood-6 {
+    background-color: #faf3e3;
+    border-color: #eee2c5;
+}
+
+.history-content .bento-mood.mood-7 {
+    background-color: #faece8;
+    border-color: #efd8d0;
+}
+
+.history-content .mood-title {
+    color: #292929;
+}
+
+.history-content .mood-comment {
+    color: #333;
+}
+
+.history-content .mood-date,
+.history-content .mood-weather {
     color: #666;
 }
