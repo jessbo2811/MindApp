@@ -106,74 +106,115 @@ async function decryptMessage(data, iv) {
 
 async function convertToJson() {
     try {
+        await generateKeyFromPin();
 
-    await generateKeyFromPin();
+        const form =
+            document.getElementById("mood-form");
 
-    const form =
-        document.getElementById("mood-form");
+        const formData = {};
 
-    const formData = {};
-
-    for (let element of form.elements) {
-
-        if (element.name) {
-            formData[element.name] =
-                element.value;
+        for (const element of form.elements) {
+            if (element.name) {
+                formData[element.name] = element.value;
+            }
         }
-    }
 
-    const fullForm = {
-        ...formData,
-        ...globalThis.weather
-    };
+        // Get the current date and time
+        const now = new Date();
 
-    let moodList = [];
+        const formattedTime = now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
 
-    const storedData =
-        localStorage.getItem("mood-list");
+        // Create the complete mood entry
+        const fullForm = {
+            ...formData,
+            ...globalThis.weather,
 
-    if (storedData) {
+            // Record when the mood was submitted
+            date: now.toDateString(),
+            time: formattedTime,
 
-        const encryptedObject =
-            JSON.parse(storedData);
+            // Record connectivity at submission
+            offline: !navigator.onLine,
 
-        const decryptedJson =
-            await decryptMessage(
-                encryptedObject.data,
-                encryptedObject.iv
+            // Record where the weather came from
+            weatherSource:
+                globalThis.weather?.weatherSource ?? "unavailable",
+
+            // Record when the weather was retrieved
+            weatherRecordedAt:
+                globalThis.weather?.weatherRecordedAt ?? null
+        };
+
+        let moodList = [];
+
+        const storedData =
+            localStorage.getItem("mood-list");
+
+        if (storedData) {
+            const encryptedObject =
+                JSON.parse(storedData);
+
+            const decryptedJson =
+                await decryptMessage(
+                    encryptedObject.data,
+                    encryptedObject.iv
+                );
+
+            moodList = JSON.parse(decryptedJson);
+        }
+
+        moodList.push(fullForm);
+
+        const encrypted =
+            await encryptMessage(
+                JSON.stringify(moodList)
             );
 
-        moodList =
-            JSON.parse(decryptedJson);
-    }
-
-    moodList.push(fullForm);
-
-    const encrypted =
-        await encryptMessage(
-            JSON.stringify(moodList)
+        localStorage.setItem(
+            "mood-list",
+            JSON.stringify(encrypted)
         );
 
-    localStorage.setItem(
-        "mood-list",
-        JSON.stringify(encrypted)
-    );
+        console.log("Mood saved:", {
+            offline: fullForm.offline,
+            weatherSource: fullForm.weatherSource,
+            weatherRecordedAt: fullForm.weatherRecordedAt
+        });
 
-    console.log("Mood saved");
+        // Reset the form
+        form.reset();
 
-    form.reset();
+        document.getElementById(
+            "mood-expression"
+        ).textContent = "😐";
 
-    document.getElementById("mood-expression").textContent = "😐";
-    document.getElementById("mood-display").textContent = "What's your mood?";
+        document.getElementById(
+            "mood-display"
+        ).textContent = "What's your mood?";
 
-    document.body.style.setProperty("--c1", "#a798fa");
-    document.body.style.setProperty("--c2", "#6767c7");
-    document.body.style.setProperty("--c3", "#72d5d6");
+        document.body.style.setProperty(
+            "--c1", "#a798fa"
+        );
 
-        } catch (error) {
+        document.body.style.setProperty(
+            "--c2", "#6767c7"
+        );
 
-        console.error("Mood submission failed:", error);
+        document.body.style.setProperty(
+            "--c3", "#72d5d6"
+        );
 
-        alert("Your mood couldn't be saved. Check the console for details.");
-        }
+    } catch (error) {
+        console.error(
+            "Mood submission failed:",
+            error
+        );
+
+        alert(
+            "Your mood couldn't be saved. Check the console for details."
+        );
+    }
 }

@@ -26,7 +26,6 @@ async function loadMoods() {
         document.getElementById("mood-history");
 
     try {
-
         await generateKeyFromPin();
 
         const storedData =
@@ -62,7 +61,7 @@ async function loadMoods() {
 
                 card.className = "bento-mood";
 
-                // Date and time
+                // DATE AND TIME
                 const date =
                     document.createElement("p");
 
@@ -73,7 +72,7 @@ async function loadMoods() {
                         .filter(Boolean)
                         .join(" • ");
 
-                // Mood emoji and name
+                // MOOD EMOJI AND NAME
                 const moodNumber =
                     Number(entry.mood);
 
@@ -94,7 +93,7 @@ async function loadMoods() {
                 card.appendChild(date);
                 card.appendChild(moodTitle);
 
-                // Comments
+                // COMMENTS
                 if (entry.comments) {
 
                     const comment =
@@ -109,7 +108,7 @@ async function loadMoods() {
                     card.appendChild(comment);
                 }
 
-                // Weather
+                // WEATHER
                 if (entry.temperature || entry.weather) {
 
                     const weather =
@@ -127,6 +126,79 @@ async function loadMoods() {
                     card.appendChild(weather);
                 }
 
+                // RECORDED OFFLINE
+                if (entry.offline === true) {
+
+                    const offlineLabel =
+                        document.createElement("p");
+
+                    offlineLabel.className =
+                        "mood-offline";
+
+                    offlineLabel.textContent =
+                        "📴 Recorded offline";
+
+                    card.appendChild(offlineLabel);
+                }
+
+                // CACHED WEATHER
+                if (entry.weatherSource === "cached") {
+
+                    const cachedLabel =
+                        document.createElement("p");
+
+                    cachedLabel.className =
+                        "mood-cached-weather";
+
+                    cachedLabel.textContent =
+                        "🌤️ Last available weather";
+
+                    card.appendChild(cachedLabel);
+
+                    // WEATHER LAST UPDATED
+                    if (entry.weatherRecordedAt) {
+
+                        const updatedDate =
+                            new Date(entry.weatherRecordedAt);
+
+                        if (!isNaN(updatedDate.getTime())) {
+
+                            const updatedLabel =
+                                document.createElement("p");
+
+                            updatedLabel.className =
+                                "mood-weather-updated";
+
+                            updatedLabel.textContent =
+                                "🕒 Weather last updated: " +
+                                updatedDate.toLocaleString("en-GB", {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                });
+
+                            card.appendChild(updatedLabel);
+                        }
+                    }
+                }
+
+                // WEATHER UNAVAILABLE
+                if (entry.weatherSource === "unavailable") {
+
+                    const unavailableLabel =
+                        document.createElement("p");
+
+                    unavailableLabel.className =
+                        "mood-weather-unavailable";
+
+                    unavailableLabel.textContent =
+                        "🌤️ Weather unavailable";
+
+                    card.appendChild(unavailableLabel);
+                }
+
                 container.appendChild(card);
 
             });
@@ -140,7 +212,6 @@ async function loadMoods() {
 
         container.textContent =
             "Unable to load your mood history.";
-
     }
 }
 

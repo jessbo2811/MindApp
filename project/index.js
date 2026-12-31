@@ -120,12 +120,11 @@ function displayWeather(data, offline = false, recordedAt = null) {
         temperature: temperature,
         weather: condition,
 
-        weatherSource: globalThis.weather?.weatherSource ?? "unavailable",
+        weatherSource: offline ? "cached" : "live",
 
-        weatherRecordedAt: globalThis.weather?.weatherRecordedAt ?? null,
+        weatherRecordedAt: recordedAt,
 
         offline: !navigator.onLine
-
     };
 
     displayLocation(data.location);
