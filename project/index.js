@@ -102,16 +102,16 @@ function displayWeather(data, offline = false, recordedAt = null) {
     weatherContainer.appendChild(weatherCondition);
 
     if (offline) {
-    const offlineMessage = document.createElement("p");
+        const offlineMessage = document.createElement("p");
 
-    const lastUpdated = recordedAt
-        ? new Date(recordedAt).toLocaleString("en-GB")
-        : "Unknown";
+        const lastUpdated = recordedAt
+            ? new Date(recordedAt).toLocaleString("en-GB")
+            : "Unknown";
 
-    offlineMessage.textContent =
-        `Last available weather (updated ${lastUpdated})`;
+        offlineMessage.textContent =
+            `Last available weather (updated ${lastUpdated})`;
 
-    weatherContainer.appendChild(offlineMessage);
+        weatherContainer.appendChild(offlineMessage);
     }
 
     globalThis.weather = {
@@ -171,11 +171,17 @@ async function getWeather(position) {
 
     try {
         const response = await fetch(
-            `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${lat},${lon}`
+            `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${lat},${lon}`,
+            {
+                signal: AbortSignal.timeout(10000),
+                cache: "no-store"
+            }
         );
 
         if (!response.ok) {
-            throw new Error("Weather API request failed");
+            throw new Error(
+                `Weather API returned status ${response.status}`
+            );
         }
 
         const data = await response.json();
@@ -198,35 +204,92 @@ async function getWeather(position) {
         );
 
     } catch (error) {
-        console.error("Weather request failed:", error);
+        console.error("Weather API error:", error);
 
         loadSavedWeather();
+
+        const weatherContainer =
+            document.getElementById("weather");
+
+        const notice = document.createElement("p");
+
+        notice.className = "weather-notice";
+
+        notice.textContent = navigator.onLine
+            ? "Live weather unavailable"
+            : "You're offline";
+
+        weatherContainer.appendChild(notice);
     }
 }
 
 // INITIALISE
-window.addEventListener("load", () => {
+function handleLocationError(error) {
+    let message;
 
-    // Date and time work independently of the API
-    updateDateTime();
+    switch (error.code) {
+        case 1:
+            message = "Location access denied";
+            break;
 
-    // Update the clock every minute
-    setInterval(updateDateTime, 60000);
+        case 2:
+            message = "Location unavailable";
+            break;
 
-    // Show previously saved weather immediately
+        case 3:
+            message = "Location request timed out";
+            break;
+
+        default:
+            message = "Unable to retrieve location";
+    }
+
+    console.warn(message);
+
     loadSavedWeather();
 
-    // Try to retrieve current weather
+    const location = document.getElementById("location");
+
+    if (!document.getElementById("location-error")) {
+        const notice = document.createElement("p");
+
+        notice.id = "location-error";
+        notice.className = "weather-notice";
+        notice.textContent = message;
+
+        location.appendChild(notice);
+    }
+}
+
+function requestWeather() {
+    if (!navigator.geolocation) {
+        handleLocationError({ code: 2 });
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        getWeather,
+        handleLocationError,
+        {
+            enableHighAccuracy: false,
+            timeout: 10000,
+            maximumAge: 300000
+        }
+    );
+}
+
+window.addEventListener("load", () => {
+    updateDateTime();
+    setInterval(updateDateTime, 60000);
+
+    loadSavedWeather();
+
     if (navigator.onLine) {
-        navigator.geolocation.getCurrentPosition(
-            getWeather,
-            error => {
-                console.error("Geolocation failed:", error);
-                loadSavedWeather();
-            }
-        );
+        requestWeather();
     }
 });
+
+window.addEventListener("online", requestWeather);
 
 
 const expression = ["", "😡", "😟", "😢", "🙂", "😌", "😄", "🤩"];
@@ -321,12 +384,12 @@ shareBtn.addEventListener("click", async (e) => {
 });
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker
-    .register("./sw.js")
-    .then(serviceWorker => {
-      console.log("Service Worker registered: ", serviceWorker);
-    })
-    .catch(error => {
-      console.error("Error registering the Service Worker: ", error);
-    });
+    navigator.serviceWorker
+        .register("./sw.js")
+        .then(serviceWorker => {
+            console.log("Service Worker registered: ", serviceWorker);
+        })
+        .catch(error => {
+            console.error("Error registering the Service Worker: ", error);
+        });
 }

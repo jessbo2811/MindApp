@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mind-app-v14';
+const CACHE_NAME = 'mind-app-v15';
 
 const FILES_TO_CACHE = [
     './',
